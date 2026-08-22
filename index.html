@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>For My Honey Bunch🤍</title>
+
+
+    <!-- =====================================================
+         FONTS
+    ====================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&family=Parisienne&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ====================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050617;
+            color: white;
+            overflow-x: hidden;
+
+            font-family:
+                "Cormorant Garamond",
+                serif;
+        }
+
+
+        /* =====================================================
+           VARIABLES
+        ====================================================== */
+
+        :root {
+
+            --letter:
+                "Cormorant Garamond",
+                serif;
+
+            --clean:
+                "DM Sans",
+                sans-serif;
+
+            --script:
+                "Parisienne",
+                cursive;
+        }
+
+
+        /* =====================================================
+           FIXED BACKGROUND
+        ====================================================== */
+
+        #background {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 0;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 50% 38%,
+                    rgba(78, 72, 145, 0.23),
+                    transparent 48%
+                ),
+
+                linear-gradient(
+                    to bottom,
+                    #050616 0%,
+                    #080a20 45%,
+                    #11152e 75%,
+                    #050617 100%
+                );
+        }
+
+
+        /* =====================================================
+           PHOTO BACKGROUND
+        ====================================================== */
+
+        #couplePhoto {
+
+            position: absolute;
+
+            inset: 0;
+
+            opacity: 0;
+
+            transform:
+                scale(1.10);
+
+            background-image:
+
+                linear-gradient(
+                    to bottom,
+                    rgba(3, 5, 19, 0.18),
+                    rgba(3, 5, 19, 0.66)
+                ),
+
+                url("us.jpg");
+
+            background-size: cover;
+
+            background-position:
+                center center;
+
+            background-repeat:
+                no-repeat;
+
+            transition:
+
+                opacity 3.2s ease,
+
+                transform 10s ease;
+        }
+
+        #couplePhoto.show {
+
+            opacity: 1;
+
+            transform:
+                scale(1.02);
+        }
+
+        #couplePhoto::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+
+                radial-gradient(
+                    ellipse at center,
+                    transparent 10%,
+                    rgba(2, 4, 18, 0.38) 100%
+                );
+        }
+
+
+        /* =====================================================
+           GARDEN
+        ====================================================== */
+
+        #garden {
+
+            position: absolute;
+
+            inset: 0;
+
+            transition:
+
+                opacity 3s ease,
+
+                transform 3s ease,
+
+                filter 3s ease;
+        }
+
+        #garden.fade {
+
+            opacity: 0;
+
+            transform:
+                scale(1.08);
+
+            filter:
+                blur(10px);
+        }
+
+
+        /* =====================================================
+           MOON
+        ====================================================== */
+
+        .moon {
+
+            position: absolute;
+
+            width: 105px;
+            height: 105px;
+
+            right: 12%;
+            top: 9%;
+
+            border-radius: 50%;
+
+            background:
+                #f5f0d9;
+
+            opacity:
+                0.92;
+
+            box-shadow:
+
+                0 0 35px
+                rgba(255, 247, 210, 0.24),
+
+                0 0 100px
+                rgba(210, 207, 255, 0.08);
+        }
+
+
+        /* =====================================================
+           STARS
+        ====================================================== */
+
+        #stars {
+
+            position: absolute;
+
+            inset: 0;
+        }
+
+        .star {
+
+            position: absolute;
+
+            width: 2px;
+            height: 2px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.78);
+
+            animation:
+                twinkle
+                4s
+                ease-in-out
+                infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 0.95;
+                transform: scale(1.4);
+            }
+        }
+
+
+        /* =====================================================
+           CLOUDS
+        ====================================================== */
+
+        .cloud {
+
+            position: absolute;
+
+            width: 300px;
+            height: 70px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(150,145,190,0.035);
+
+            filter:
+                blur(14px);
+
+            animation:
+                cloudMove
+                48s
+                linear
+                infinite;
+        }
+
+        .cloud.one {
+
+            top: 18%;
+            left: -320px;
+        }
+
+        .cloud.two {
+
+            top: 34%;
+            left: -400px;
+
+            animation-duration:
+                65s;
+
+            animation-delay:
+                -25s;
+        }
+
+        @keyframes cloudMove {
+
+            from {
+                transform:
+                    translateX(0);
+            }
+
+            to {
+                transform:
+                    translateX(
+                        calc(100vw + 800px)
+                    );
+            }
+        }
+
+
+        /* =====================================================
+           TREE
+        ====================================================== */
+
+        .tree {
+
+            position: absolute;
+
+            left: 4%;
+
+            bottom: 16%;
+
+            width: 350px;
+
+            height: 450px;
+
+            opacity:
+                0.82;
+
+            transform-origin:
+                bottom center;
+
+            animation:
+                treeSway
+                8s
+                ease-in-out
+                infinite;
+        }
+
+        @keyframes treeSway {
+
+            0%,
+            100% {
+                transform:
+                    rotate(-0.5deg);
+            }
+
+            50% {
+                transform:
+                    rotate(0.5deg);
+            }
+        }
+
+
+        /* =====================================================
+           TREE TRUNK
+        ====================================================== */
+
+        .trunk {
+
+            position: absolute;
+
+            bottom: 0;
+
+            left: 42%;
+
+            width: 60px;
+
+            height: 310px;
+
+            border-radius:
+                50% 40% 15% 15%;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    #090a17,
+                    #211e32,
+                    #0e0f20
+                );
+
+            transform:
+                rotate(5deg);
+        }
+
+
+        /* =====================================================
+           BRANCHES
+        ====================================================== */
+
+        .branch {
+
+            position: absolute;
+
+            height: 25px;
+
+            border-radius: 100px;
+
+            background:
+                #171427;
+
+            transform-origin:
+                left center;
+        }
+
+        .branch.one {
+
+            width: 190px;
+
+            left: 42%;
+            top: 115px;
+
+            transform:
+                rotate(-35deg);
+        }
+
+        .branch.two {
+
+            width: 165px;
+
+            left: 43%;
+            top: 160px;
+
+            transform:
+                rotate(28deg);
+        }
+
+        .branch.three {
+
+            width: 135px;
+
+            left: 44%;
+            top: 82px;
+
+            transform:
+                rotate(-12deg);
+        }
+
+        .branch.four {
+
+            width: 110px;
+
+            left: 39%;
+            top: 210px;
+
+            transform:
+                rotate(55deg);
+        }
+
+
+        /* =====================================================
+           TREE LEAVES
+        ====================================================== */
+
+        .leaves {
+
+            position: absolute;
+
+            inset: 0;
+        }
+
+        .leaf {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            background:
+
+                radial-gradient(
+                    circle at 35% 30%,
+                    #2c2b4d,
+                    #101126 70%
+                );
+
+            box-shadow:
+
+                0 12px 30px
+                rgba(0,0,0,0.18);
+        }
+
+        .leaf:nth-child(1) {
+
+            width: 155px;
+            height: 125px;
+
+            top: 15px;
+            left: 25px;
+        }
+
+        .leaf:nth-child(2) {
+
+            width: 175px;
+            height: 130px;
+
+            top: 70px;
+            right: -5px;
+        }
+
+        .leaf:nth-child(3) {
+
+            width: 150px;
+            height: 125px;
+
+            top: 110px;
+            left: 70px;
+        }
+
+        .leaf:nth-child(4) {
+
+            width: 115px;
+            height: 105px;
+
+            top: 5px;
+            right: 55px;
+        }
+
+
+        /* =====================================================
+           GROUND
+        ====================================================== */
+
+        .ground {
+
+            position: absolute;
+
+            left: -10%;
+
+            bottom: -15%;
+
+            width: 120%;
+
+            height: 48%;
+
+            border-radius:
+                50% 50% 0 0;
+
+            background:
+
+                radial-gradient(
+                    ellipse at center top,
+                    rgba(46,53,75,0.55),
+                    transparent 60%
+                ),
+
+                linear-gradient(
+                    to bottom,
+                    #10152e,
+                    #07091a
+                );
+
+            box-shadow:
+
+                0 -25px 80px
+                rgba(0,0,0,0.25);
+        }
+
+
+        /* =====================================================
+           FLOWERS
+        ====================================================== */
+
+        .flowers {
+
+            position: absolute;
+
+            left: 0;
+
+            bottom: 9%;
+
+            width: 100%;
+
+            height: 170px;
+        }
+
+        .flower {
+
+            position: absolute;
+
+            bottom: 0;
+
+            width: 11px;
+
+            height: 65px;
+
+            border-radius:
+                10px;
+
+            background:
+                #172036;
+
+            transform-origin:
+                bottom center;
+
+            animation:
+                flowerSway
+                5s
+                ease-in-out
+                infinite;
+        }
+
+        .flower::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 32px;
+            height: 32px;
+
+            left: -10px;
+
+            top: -12px;
+
+            border-radius: 50%;
+
+            background:
+
+                radial-gradient(
+                    circle,
+                    rgba(255,239,177,0.95) 0 3px,
+                    rgba(145,131,203,0.68) 4px 9px,
+                    transparent 10px
+                );
+
+            filter:
+
+                drop-shadow(
+                    0 0 8px
+                    rgba(215,198,255,0.24)
+                );
+        }
+
+        @keyframes flowerSway {
+
+            0%,
+            100% {
+                transform:
+                    rotate(-3deg);
+            }
+
+            50% {
+                transform:
+                    rotate(3deg);
+            }
+        }
+
+        .flower:nth-child(1) {
+            left: 5%;
+        }
+
+        .flower:nth-child(2) {
+            left: 14%;
+            height: 80px;
+            animation-delay: -2s;
+        }
+
+        .flower:nth-child(3) {
+            left: 23%;
+            height: 55px;
+            animation-delay: -3s;
+        }
+
+        .flower:nth-child(4) {
+            left: 74%;
+            height: 72px;
+            animation-delay: -1s;
+        }
+
+        .flower:nth-child(5) {
+            left: 85%;
+            height: 58px;
+            animation-delay: -4s;
+        }
+
+        .flower:nth-child(6) {
+            left: 94%;
+            height: 82px;
+            animation-delay: -2.5s;
+        }
+
+
+        /* =====================================================
+           FIREFLIES / ANINIPOT
+        ====================================================== */
+
+        #fireflies {
+
+            position: absolute;
+
+            inset: 0;
+
+            pointer-events:
+                none;
+        }
+
+        .firefly {
+
+            position: absolute;
+
+            width: 4px;
+            height: 4px;
+
+            border-radius: 50%;
+
+            background:
+                #ffefb0;
+
+            box-shadow:
+
+                0 0 7px
+                rgba(255,238,170,0.95),
+
+                0 0 18px
+                rgba(255,224,120,0.42);
+
+            animation:
+
+                flyAround
+                var(--duration)
+                ease-in-out
+                infinite,
+
+                flyGlow
+                var(--glow)
+                ease-in-out
+                infinite;
+        }
+
+        @keyframes flyAround {
+
+            0% {
+                transform:
+                    translate(0,0);
+            }
+
+            25% {
+                transform:
+                    translate(
+                        calc(var(--x) * 0.4),
+                        calc(var(--y) * 0.5)
+                    );
+            }
+
+            50% {
+                transform:
+                    translate(
+                        var(--x),
+                        var(--y)
+                    );
+            }
+
+            75% {
+                transform:
+                    translate(
+                        calc(var(--x) * -0.3),
+                        calc(var(--y) * 0.7)
+                    );
+            }
+
+            100% {
+                transform:
+                    translate(0,0);
+            }
+        }
+
+        @keyframes flyGlow {
+
+            0%,
+            100% {
+                opacity:
+                    0.18;
+            }
+
+            50% {
+                opacity:
+                    1;
+            }
+        }
+
+
+        /* =====================================================
+           OPENING SCREEN
+        ====================================================== */
+
+        #opening {
+
+            position: relative;
+
+            z-index: 10;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            transition:
+
+                opacity 1.8s ease,
+
+                transform 2s ease;
+        }
+
+        #opening.hide {
+
+            opacity: 0;
+
+            transform:
+                translateY(-25px);
+
+            pointer-events:
+                none;
+        }
+
+        .opening-content {
+
+            padding:
+                25px;
+        }
+
+
+        /* =====================================================
+           OPENING TYPOGRAPHY
+        ====================================================== */
+
+        .tiny-label {
+
+            font-family:
+                var(--clean);
+
+            font-size:
+                10px;
+
+            font-weight:
+                400;
+
+            letter-spacing:
+                5px;
+
+            text-transform:
+                uppercase;
+
+            color:
+                rgba(255,255,255,0.40);
+
+            margin-bottom:
+                22px;
+        }
+
+        .hero-title {
+
+            font-family:
+                var(--script);
+
+            font-size:
+                clamp(66px, 12vw, 115px);
+
+            font-weight:
+                400;
+
+            line-height:
+                0.95;
+
+            color:
+                rgba(255,255,255,0.97);
+
+            margin-bottom:
+                25px;
+
+            text-shadow:
+
+                0 0 30px
+                rgba(210,205,255,0.16);
+        }
+
+        .hero-subtitle {
+
+            font-family:
+                var(--letter);
+
+            font-size:
+                clamp(23px,4vw,34px);
+
+            font-weight:
+                400;
+
+            line-height:
+                1.4;
+
+            color:
+                rgba(255,255,255,0.67);
+
+            margin-bottom:
+                42px;
+        }
+
+
+        /* =====================================================
+           OPEN BUTTON
+        ====================================================== */
+
+        .open-button {
+
+            border:
+                1px solid
+                rgba(255,255,255,0.18);
+
+            background:
+                rgba(255,255,255,0.055);
+
+            color:
+                rgba(255,255,255,0.84);
+
+            padding:
+                15px 30px;
+
+            border-radius:
+                100px;
+
+            font-family:
+                var(--clean);
+
+            font-size:
+                11px;
+
+            font-weight:
+                400;
+
+            letter-spacing:
+                0.5px;
+
+            cursor:
+                pointer;
+
+            backdrop-filter:
+                blur(12px);
+
+            -webkit-backdrop-filter:
+                blur(12px);
+
+            transition:
+                0.4s ease;
+        }
+
+        .open-button:hover {
+
+            transform:
+                translateY(-3px);
+
+            background:
+                rgba(255,255,255,0.10);
+
+            box-shadow:
+
+                0 12px 35px
+                rgba(0,0,0,0.22);
+        }
+
+
+        /* =====================================================
+           BOTTOM HINT
+        ====================================================== */
+
+        .scroll-hint {
+
+            position: absolute;
+
+            bottom: 27px;
+
+            font-family:
+                var(--clean);
+
+            font-size:
+                9px;
+
+            font-weight:
+                300;
+
+            letter-spacing:
+                3px;
+
+            text-transform:
+                uppercase;
+
+            color:
+                rgba(255,255,255,0.27);
+        }
+
+
+        /* =====================================================
+           MESSAGE AREA
+        ====================================================== */
+
+        #message {
+
+            position: relative;
+
+            z-index: 8;
+
+            min-height: 100vh;
+
+            padding:
+                125px 22px 180px;
+
+            display:
+                none;
+
+            opacity:
+                0;
+        }
+
+        #message.active {
+
+            display:
+                block;
+
+            animation:
+                messageFade
+                2.4s
+                ease
+                forwards;
+        }
+
+        @keyframes messageFade {
+
+            from {
+                opacity:
+                    0;
+            }
+
+            to {
+                opacity:
+                    1;
+            }
+        }
+
+        .letter {
+
+            width:
+                min(730px, 100%);
+
+            margin:
+                0 auto;
+        }
+
+
+        /* =====================================================
+           LETTER HEADER
+        ====================================================== */
+
+        .letter-header {
+
+            text-align:
+                center;
+
+            margin-bottom:
+                105px;
+
+            opacity:
+                0;
+
+            transform:
+                translateY(30px);
+
+            transition:
+                1.3s ease;
+        }
+
+        .letter-header.show {
+
+            opacity:
+                1;
+
+            transform:
+                translateY(0);
+        }
+
+        .letter-header .small {
+
+            font-family:
+                var(--clean);
+
+            font-size:
+                10px;
+
+            letter-spacing:
+                3px;
+
+            text-transform:
+                uppercase;
+
+            color:
+                rgba(255,255,255,0.38);
+        }
+
+        .letter-header h2 {
+
+            margin-top:
+                16px;
+
+            font-family:
+                var(--letter);
+
+            font-size:
+                clamp(43px,8vw,72px);
+
+            font-weight:
+                500;
+
+            line-height:
+                1.05;
+
+            color:
+                rgba(255,255,255,0.95);
+        }
+
+
+        /* =====================================================
+           LETTER PARAGRAPHS
+        ====================================================== */
+
+        .paragraph {
+
+            margin-bottom:
+                76px;
+
+            opacity:
+                0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+
+                opacity 1.25s ease,
+
+                transform 1.25s ease;
+        }
+
+        .paragraph.show {
+
+            opacity:
+                1;
+
+            transform:
+                translateY(0);
+        }
+
+        .paragraph p {
+
+            font-family:
+                var(--letter);
+
+            font-size:
+                clamp(23px,3.2vw,31px);
+
+            font-weight:
+                400;
+
+            line-height:
+                1.76;
+
+            letter-spacing:
+                0.05px;
+
+            color:
+                rgba(255,255,255,0.91);
+
+            text-shadow:
+
+                0 2px 15px
+                rgba(0,0,0,0.36);
+        }
+
+
+        /* =====================================================
+           SPECIAL GREETING
+        ====================================================== */
+
+        .paragraph.greeting {
+
+            text-align:
+                center;
+
+            margin-bottom:
+                90px;
+        }
+
+        .paragraph.greeting p {
+
+            font-family:
+                var(--script);
+
+            font-size:
+                clamp(53px,9vw,80px);
+
+            line-height:
+                1;
+
+            color:
+                rgba(255,255,255,0.97);
+        }
+
+
+        /* =====================================================
+           CENTER MESSAGE
+        ====================================================== */
+
+        .paragraph.center {
+
+            text-align:
+                center;
+        }
+
+
+        /* =====================================================
+           IMPORTANT LINES
+        ====================================================== */
+
+        .paragraph.important p {
+
+            font-size:
+                clamp(30px,5vw,45px);
+
+            font-weight:
+                500;
+
+            line-height:
+                1.4;
+
+            color:
+                rgba(255,255,255,0.97);
+        }
+
+
+        /* =====================================================
+           JOKE STYLE
+        ====================================================== */
+
+        .paragraph.joke p {
+
+            font-size:
+                clamp(22px,3.1vw,29px);
+
+            color:
+                rgba(255,255,255,0.82);
+        }
+
+
+        /* =====================================================
+           ENDING
+        ====================================================== */
+
+        #ending {
+
+            position:
+                relative;
+
+            z-index:
+                8;
+
+            min-height:
+                100vh;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            text-align:
+                center;
+
+            padding:
+                80px 22px;
+
+            opacity:
+                0;
+
+            transition:
+                opacity 2s ease;
+        }
+
+        #ending.show {
+
+            opacity:
+                1;
+        }
+
+        .ending-content {
+
+            width:
+                min(750px,100%);
+        }
+
+        .ending-title {
+
+            font-family:
+                var(--script);
+
+            font-size:
+                clamp(66px,12vw,120px);
+
+            font-weight:
+                400;
+
+            line-height:
+                0.95;
+
+            color:
+                rgba(255,255,255,0.97);
+
+            margin-bottom:
+                30px;
+        }
+
+        .ending-text {
+
+            font-family:
+                var(--letter);
+
+            font-size:
+                clamp(25px,4vw,35px);
+
+            line-height:
+                1.55;
+
+            color:
+                rgba(255,255,255,0.70);
+        }
+
+        .ending-small {
+
+            margin-top:
+                38px;
+
+            font-family:
+                var(--clean);
+
+            font-size:
+                10px;
+
+            font-weight:
+                300;
+
+            letter-spacing:
+                3px;
+
+            text-transform:
+                uppercase;
+
+            color:
+                rgba(255,255,255,0.32);
+        }
+
+        .ending-firefly {
+
+            width:
+                5px;
+
+            height:
+                5px;
+
+            margin:
+                55px auto 0;
+
+            border-radius:
+                50%;
+
+            background:
+                #ffefb0;
+
+            box-shadow:
+
+                0 0 10px
+                #ffefb0,
+
+                0 0 30px
+                rgba(255,226,130,0.45);
+
+            animation:
+                endingFly
+                7s
+                ease-in-out
+                infinite;
+        }
+
+        @keyframes endingFly {
+
+            0% {
+                transform:
+                    translate(0,0);
+
+                opacity:
+                    0.2;
+            }
+
+            30% {
+                opacity:
+                    1;
+            }
+
+            100% {
+                transform:
+                    translate(150px,-180px);
+
+                opacity:
+                    0;
+            }
+        }
+
+
+        /* =====================================================
+           MUSIC CONTROL
+        ====================================================== */
+
+        #musicButton {
+
+            position:
+                fixed;
+
+            z-index:
+                100;
+
+            right:
+                18px;
+
+            bottom:
+                18px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.13);
+
+            background:
+                rgba(7,9,26,0.44);
+
+            color:
+                rgba(255,255,255,0.58);
+
+            padding:
+                9px 14px;
+
+            border-radius:
+                100px;
+
+            font-family:
+                var(--clean);
+
+            font-size:
+                10px;
+
+            font-weight:
+                300;
+
+            letter-spacing:
+                0.5px;
+
+            cursor:
+                pointer;
+
+            backdrop-filter:
+                blur(12px);
+
+            -webkit-backdrop-filter:
+                blur(12px);
+
+            transition:
+                0.3s ease;
+        }
+
+        #musicButton:hover {
+
+            color:
+                white;
+
+            background:
+                rgba(255,255,255,0.08);
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ====================================================== */
+
+        @media (max-width:600px) {
+
+            .moon {
+
+                width:
+                    70px;
+
+                height:
+                    70px;
+
+                right:
+                    12%;
+
+                top:
+                    8%;
+            }
+
+            .tree {
+
+                transform:
+                    scale(0.70);
+
+                transform-origin:
+                    bottom left;
+
+                left:
+                    -45px;
+
+                bottom:
+                    14%;
+            }
+
+            .ground {
+
+                bottom:
+                    -8%;
+
+                height:
+                    35%;
+            }
+
+            #message {
+
+                padding:
+                    100px 21px 150px;
+            }
+
+            .paragraph {
+
+                margin-bottom:
+                    65px;
+            }
+
+            .paragraph p {
+
+                font-size:
+                    24px;
+
+                line-height:
+                    1.80;
+            }
+
+            .paragraph.greeting p {
+
+                font-size:
+                    56px;
+            }
+
+            .paragraph.important p {
+
+                font-size:
+                    31px;
+
+                line-height:
+                    1.45;
+            }
+
+            .paragraph.joke p {
+
+                font-size:
+                    23px;
+            }
+
+            .ending-title {
+
+                font-size:
+                    70px;
+            }
+
+            .ending-text {
+
+                font-size:
+                    25px;
+            }
+        }
+
+
+        /* =====================================================
+           REDUCED MOTION
+        ====================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                animation-duration:
+                    0.01ms !important;
+
+                animation-iteration-count:
+                    1 !important;
+
+                transition-duration:
+                    0.01ms !important;
+
+                scroll-behavior:
+                    auto !important;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         BACKGROUND
+    ====================================================== -->
+
+    <div id="background">
+
+
+        <!-- YOUR PHOTO -->
+
+        <div id="couplePhoto"></div>
+
+
+        <!-- =================================================
+             QUIET NIGHT GARDEN
+        ================================================== -->
+
+        <div id="garden">
+
+
+            <!-- MOON -->
+
+            <div class="moon"></div>
+
+
+            <!-- STARS -->
+
+            <div id="stars"></div>
+
+
+            <!-- CLOUDS -->
+
+            <div class="cloud one"></div>
+            <div class="cloud two"></div>
+
+
+            <!-- =================================================
+                 TREE
+            ================================================== -->
+
+            <div class="tree">
+
+                <div class="trunk"></div>
+
+                <div class="branch one"></div>
+                <div class="branch two"></div>
+                <div class="branch three"></div>
+                <div class="branch four"></div>
+
+                <div class="leaves">
+
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 FLOWERS
+            ================================================== -->
+
+            <div class="flowers">
+
+                <div class="flower"></div>
+                <div class="flower"></div>
+                <div class="flower"></div>
+                <div class="flower"></div>
+                <div class="flower"></div>
+                <div class="flower"></div>
+
+            </div>
+
+
+            <!-- =================================================
+                 FIREFLIES
+            ================================================== -->
+
+            <div id="fireflies"></div>
+
+
+            <!-- GROUND -->
+
+            <div class="ground"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         OPENING
+    ====================================================== -->
+
+    <section id="opening">
+
+        <div class="opening-content">
+
+            <div class="tiny-label">
+                a little place for you
+            </div>
+
+
+            <h1 class="hero-title">
+                hello, honey bunch 🤍
+            </h1>
+
+
+            <p class="hero-subtitle">
+                come rest here for a little while.
+            </p>
+
+
+            <button
+                id="openButton"
+                class="open-button"
+            >
+                open this, love
+            </button>
+
+        </div>
+
+
+        <div class="scroll-hint">
+            made quietly, just for you
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         LETTER
+    ====================================================== -->
+
+    <section id="message">
+
+        <div class="letter">
+
+
+            <!-- LETTER HEADER -->
+
+            <div
+                id="letterHeader"
+                class="letter-header"
+            >
+
+                <div class="small">
+                    read this slowly
+                </div>
+
+                <h2>
+                    for you, love.
+                </h2>
+
+            </div>
+
+
+            <!-- =================================================
+                 MESSAGE
+            ================================================== -->
+
+
+            <div class="paragraph greeting reveal">
+
+                <p>
+                    hello, honey bunch 🤍
+                </p>
+
+            </div>
+
+
+            <div class="paragraph reveal">
+
+                <p>
+                    siguro gahagok nakaw kuman amo?
+                    sana nakatulog ikaw nang maayos
+                    kahit may sakit pa ikaw.
+                    please pahinga ka talaga love ha?
+                </p>
+
+            </div>
+
+
+            <div class="paragraph reveal">
+
+                <p>
+                    pero love, gusto ko lang din sabihin
+                    na alam kong ang bigat ng mga
+                    nangyayari sa bahay niyo ngayon.
+                    lalo na kapag may sakit ka na nga
+                    tapos parang kailangan mo pa ring
+                    ipaliwanag kung bakit ka pagod
+                    or bakit kailangan mong magpahinga.
+                    gets ko kung bakit nakakapagod yun.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph important center reveal">
+
+                <p>
+                    hindi kita sasabihan ng
+                    “wag ka malungkot”
+                    kasi alam kong hindi naman
+                    ganun kadali yun.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph reveal">
+
+                <p>
+                    ug dili tasab kaw pugson na
+                    maging okay ka agad.
+                    kung pagod ka, pagod ka.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph joke center reveal">
+
+                <p>
+                    waw sinugba kay pagod HA is HA HA HA
+                </p>
+
+            </div>
+
+
+            <div class="paragraph reveal">
+
+                <p>
+                    kung gusto mong umiyak,
+                    sige lang.
+                    pero dapat way tagdoay sip on ha?
+                    basin pati luha mo sab
+                    kinahanglan na mag pahuway HAHAHAHA
+                </p>
+
+            </div>
+
+
+            <div class="paragraph important center reveal">
+
+                <p>
+                    I know you're trying your best love
+                    bisan usahay feeling mo
+                    parang wala namang nakakapansin.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph reveal">
+
+                <p>
+                    kahibaw ako usahay nakakasakit
+                    yung mga salita nila,
+                    lalo na kapag instead na maalagaan ka,
+                    parang napaparamdam pa sa'yo
+                    na wala kang karapatang mapagod
+                    kasi “nasa bahay ka lang”
+                    or “wala ka namang ginagawa.”
+                </p>
+
+            </div>
+
+
+            <div class="paragraph important center reveal">
+
+                <p>
+                    pero love,
+                    hindi ibig sabihin nun
+                    na hindi valid
+                    yung nararamdaman mo.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph reveal">
+
+                <p>
+                    hindi ko rin naman sasabihin
+                    na alam ko lahat ng nararamdaman mo
+                    kasi hindi naman ako ikaw.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph reveal">
+
+                <p>
+                    pero kung may araw na gusto mo
+                    lang magkwento, mag-rant, umiyak,
+                    or magsabi ng kahit anong random
+                    na bagay, makikinig ako.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph important center reveal">
+
+                <p>
+                    kahit paulit-ulit pa yan.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph joke center reveal">
+
+                <p>
+                    biskan sa panahon pa yaon
+                    nan dinosaur love HAHAHA
+                </p>
+
+            </div>
+
+
+            <div class="paragraph important center reveal">
+
+                <p>
+                    and please wag mong isipin
+                    na burden ikaw
+                    kapag nagsasabi ikaw sa akin.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph important center reveal">
+
+                <p>
+                    hindi ka burden.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph reveal">
+
+                <p>
+                    hindi mo kailangan maging happy
+                    or okay palagi kapag kausap mo
+                    an imo pinakagwapo na boyfie.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph joke center reveal">
+
+                <p>
+                    so forty days vidyo,
+                    wala ka munang kailangang ayusin okay?
+                </p>
+
+            </div>
+
+
+            <div class="paragraph reveal">
+
+                <p>
+                    yung mga problema na yan sa bahay,
+                    bukas na yan.
+                    yung mga bagay na hindi mo kontrolado,
+                    bukas na rin yan.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph important center reveal">
+
+                <p>
+                    tonight,
+                    katawan mo muna isipin mo okay love?
+                </p>
+
+            </div>
+
+
+            <div class="paragraph reveal">
+
+                <p>
+                    matulog ka nang maayos, love.
+                    drink water pag gising mo,
+                    kain ka rin kahit konti kung kaya mo,
+                    and please take care of yourself.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph joke center reveal">
+
+                <p>
+                    ako naman,
+                    matutulog na rin talaga HAHAHA
+                </p>
+
+            </div>
+
+
+            <div class="paragraph joke center reveal">
+
+                <p>
+                    dili na ako mag pao
+                    kay basin silom ako
+                    nasab an imo atimanunon HAHAHA
+                </p>
+
+            </div>
+
+
+            <div class="paragraph important center reveal">
+
+                <p>
+                    good mornigghttt mahal 🤍
+                </p>
+
+            </div>
+
+
+            <div class="paragraph greeting reveal">
+
+                <p>
+                    iii love youuu.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph important center reveal">
+
+                <p>
+                    pahinga ka lang.
+                    hindi mo kailangang
+                    kayanin lahat tonight.
+                </p>
+
+            </div>
+
+
+            <div class="paragraph greeting reveal">
+
+                <p>
+                    mwuaapsss 🤍
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ENDING
+    ====================================================== -->
+
+    <section id="ending">
+
+        <div class="ending-content">
+
+            <div class="ending-title">
+                sleep well, mahal. 🤍
+            </div>
+
+            <div class="ending-text">
+
+                tonight doesn't need
+                to be figured out.
+
+                <br><br>
+
+                pahinga ka muna.
+
+            </div>
+
+            <div class="ending-small">
+                tomorrow can wait.
+            </div>
+
+            <div class="ending-firefly"></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         MUSIC BUTTON
+    ====================================================== -->
+
+    <button
+        id="musicButton"
+    >
+        ♪ quiet
+    </button>
+
+
+
+    <!-- =====================================================
+         MUSIC
+         Starts at 1:00 after clicking the opening button.
+    ====================================================== -->
+
+    <audio
+        id="comfortMusic"
+        preload="auto"
+        loop
+    >
+
+        <source
+            src="comfort_music.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+
+    <script>
+
+        /* =====================================================
+           ELEMENTS
+        ====================================================== */
+
+        const openButton =
+            document.getElementById(
+                "openButton"
+            );
+
+        const opening =
+            document.getElementById(
+                "opening"
+            );
+
+        const garden =
+            document.getElementById(
+                "garden"
+            );
+
+        const couplePhoto =
+            document.getElementById(
+                "couplePhoto"
+            );
+
+        const message =
+            document.getElementById(
+                "message"
+            );
+
+        const letterHeader =
+            document.getElementById(
+                "letterHeader"
+            );
+
+        const ending =
+            document.getElementById(
+                "ending"
+            );
+
+        const stars =
+            document.getElementById(
+                "stars"
+            );
+
+        const fireflies =
+            document.getElementById(
+                "fireflies"
+            );
+
+        const music =
+            document.getElementById(
+                "comfortMusic"
+            );
+
+        const musicButton =
+            document.getElementById(
+                "musicButton"
+            );
+
+
+        /* =====================================================
+           CREATE STARS
+        ====================================================== */
+
+        for (
+            let i = 0;
+            i < 100;
+            i++
+        ) {
+
+            const star =
+                document.createElement(
+                    "div"
+                );
+
+            star.className =
+                "star";
+
+            star.style.left =
+                Math.random() * 100 + "%";
+
+            star.style.top =
+                Math.random() * 70 + "%";
+
+            star.style.animationDelay =
+                Math.random() * 5 + "s";
+
+            star.style.animationDuration =
+                3 + Math.random() * 4 + "s";
+
+            stars.appendChild(
+                star
+            );
+        }
+
+
+        /* =====================================================
+           CREATE FIREFLIES
+        ====================================================== */
+
+        for (
+            let i = 0;
+            i < 42;
+            i++
+        ) {
+
+            const fly =
+                document.createElement(
+                    "div"
+                );
+
+            fly.className =
+                "firefly";
+
+            fly.style.left =
+                Math.random() * 100 + "%";
+
+            fly.style.top =
+                18 + Math.random() * 72 + "%";
+
+            fly.style.setProperty(
+                "--x",
+                (-70 + Math.random() * 140) + "px"
+            );
+
+            fly.style.setProperty(
+                "--y",
+                (-90 + Math.random() * 180) + "px"
+            );
+
+            fly.style.setProperty(
+                "--duration",
+                7 + Math.random() * 11 + "s"
+            );
+
+            fly.style.setProperty(
+                "--glow",
+                2 + Math.random() * 4 + "s"
+            );
+
+            fly.style.animationDelay =
+                -Math.random() * 12 + "s";
+
+            const size =
+                2 + Math.random() * 3;
+
+            fly.style.width =
+                size + "px";
+
+            fly.style.height =
+                size + "px";
+
+            fireflies.appendChild(
+                fly
+            );
+        }
+
+
+        /* =====================================================
+           OPEN EXPERIENCE
+        ====================================================== */
+
+        let opened = false;
+
+        openButton.addEventListener(
+            "click",
+            async () => {
+
+                if (opened) {
+                    return;
+                }
+
+                opened = true;
+
+
+                /* =================================================
+                   START MUSIC AT 1:00
+
+                   60 seconds = 1 minute
+                ================================================== */
+
+                music.volume =
+                    0.16;
+
+                try {
+
+                    /*
+                     * Set the song position to
+                     * exactly 1 minute.
+                     */
+
+                    music.currentTime =
+                        60;
+
+                    await music.play();
+
+                    musicButton.textContent =
+                        "♪ quiet • on";
+
+                } catch (error) {
+
+                    console.log(
+                        "Autoplay was blocked.",
+                        error
+                    );
+
+                    musicButton.textContent =
+                        "♪ tap for music";
+                }
+
+
+                /* =================================================
+                   FADE OPENING
+                ================================================== */
+
+                opening.classList.add(
+                    "hide"
+                );
+
+
+                /* =================================================
+                   GARDEN → COUPLE PHOTO
+                ================================================== */
+
+                setTimeout(
+                    () => {
+
+                        garden.classList.add(
+                            "fade"
+                        );
+
+                        couplePhoto.classList.add(
+                            "show"
+                        );
+
+                    },
+                    450
+                );
+
+
+                /* =================================================
+                   SHOW LETTER
+                ================================================== */
+
+                setTimeout(
+                    () => {
+
+                        message.classList.add(
+                            "active"
+                        );
+
+                        window.scrollTo({
+
+                            top:
+                                window.innerHeight,
+
+                            behavior:
+                                "smooth"
+
+                        });
+
+                    },
+                    2400
+                );
+
+
+                /* =================================================
+                   SHOW LETTER HEADER
+                ================================================== */
+
+                setTimeout(
+                    () => {
+
+                        letterHeader.classList.add(
+                            "show"
+                        );
+
+                    },
+                    3000
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           REVEAL LETTER SECTIONS
+        ====================================================== */
+
+        const paragraphs =
+            document.querySelectorAll(
+                ".paragraph.reveal"
+            );
+
+
+        const revealObserver =
+            new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach(
+                        (entry) => {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                entry.target.classList.add(
+                                    "show"
+                                );
+
+                                revealObserver.unobserve(
+                                    entry.target
+                                );
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold:
+                        0.14
+                }
+            );
+
+
+        paragraphs.forEach(
+            (paragraph) => {
+
+                revealObserver.observe(
+                    paragraph
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           ENDING REVEAL
+        ====================================================== */
+
+        const endingObserver =
+            new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach(
+                        (entry) => {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                ending.classList.add(
+                                    "show"
+                                );
+
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold:
+                        0.25
+                }
+            );
+
+
+        endingObserver.observe(
+            ending
+        );
+
+
+        /* =====================================================
+           MUSIC BUTTON
+        ====================================================== */
+
+        let musicPlaying =
+            false;
+
+
+        musicButton.addEventListener(
+            "click",
+            async () => {
+
+                if (
+                    !musicPlaying
+                ) {
+
+                    try {
+
+                        await music.play();
+
+                        music.volume =
+                            0.16;
+
+                        musicPlaying =
+                            true;
+
+                        musicButton.textContent =
+                            "♪ quiet • on";
+
+                    } catch (error) {
+
+                        console.log(
+                            "Music could not play."
+                        );
+
+                    }
+
+                } else {
+
+                    music.pause();
+
+                    musicPlaying =
+                        false;
+
+                    musicButton.textContent =
+                        "♪ quiet";
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           MUSIC STATE
+        ====================================================== */
+
+        music.addEventListener(
+            "play",
+            () => {
+
+                musicPlaying =
+                    true;
+
+                musicButton.textContent =
+                    "♪ quiet • on";
+
+            }
+        );
+
+
+        music.addEventListener(
+            "pause",
+            () => {
+
+                musicPlaying =
+                    false;
+
+                musicButton.textContent =
+                    "♪ quiet";
+
+            }
+        );
+
+
+        /* =====================================================
+           PREVENT IMAGE DRAGGING
+        ====================================================== */
+
+        document.addEventListener(
+            "dragstart",
+            (event) => {
+
+                event.preventDefault();
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
